@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a12">
+  <title>CSS Flexbox Animation Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>CSS Flexbox Animation</h1>
+      <p>Five interactive flexbox and CSS animation experiments</p>
+    </header>
+
+    <section class="demo-card">
+      <h2>Expanding Flex Cards</h2>
+      <div class="stage">
+        <div class="expand-row">
+          <article class="expand-card blue"><span>UI Design</span></article>
+          <article class="expand-card pink"><span>Branding</span></article>
+          <article class="expand-card green"><span>Motion</span></article>
+        </div>
+      </div>
+      <div class="code-label">CODE</div>
+      <pre><code>.demo1 {
+  display: flex;
+  gap: 14px;
+  height: 220px;
+}
+.demo1 .card {
+  flex: 1;
+  transition: all .55s ease;
+  border-radius: 22px;
+}
+.demo1 .card:hover {
+  flex: 3;
+  transform: translateY(-8px);
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <h2>Bouncing Flex Dots</h2>
+      <div class="stage dot-stage">
+        <div class="dots" aria-label="Animated bouncing dots">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+      <div class="code-label">CODE</div>
+      <pre><code>.demo2 {
+  display: flex;
+  gap: 18px;
+  align-items: flex-end;
+}
+.demo2 .circle {
+  animation: bounceDots 1.2s infinite ease-in-out;
+}
+.demo2 .circle:nth-child(2) { animation-delay: .15s; }
+.demo2 .circle:nth-child(3) { animation-delay: .3s; }
+
+@keyframes bounceDots {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-60px); }
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <h2>Flex Slide Menu Pills</h2>
+      <div class="stage menu-stage">
+        <nav class="pill-menu" aria-label="Demo navigation">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="code-label">CODE</div>
+      <pre><code>.demo3 {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.demo3 .pill {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.demo3 .pill:hover {
+  transform: translateY(-10px) scale(1.05);
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <h2>Flex Rotating Stack</h2>
+      <div class="stage stack-stage">
+        <div class="rotating-stack" aria-label="Rotating stack of gradient blocks">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="code-label">CODE</div>
+      <pre><code>.demo4 {
+  display: flex;
+  gap: 16px;
+  perspective: 900px;
+}
+.demo4 .box {
+  animation: spinStack 3.5s infinite ease-in-out;
+}
+@keyframes spinStack {
+  0%, 100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(180deg); }
+}</code></pre>
+    </section>
+
+    <section class="demo-card">
+      <h2>Flex Equalizer Bars</h2>
+      <div class="stage equalizer-stage">
+        <div class="equalizer" aria-label="Animated equalizer bars">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="code-label">CODE</div>
+      <pre><code>.demo5 {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+.demo5 .bar {
+  width: 32px;
+  animation: barsWave 1.3s infinite ease-in-out;
+}
+@keyframes barsWave {
+  0%, 100% { transform: scaleY(.75); }
+  50% { transform: scaleY(1.2); }
+}</code></pre>
+    </section>
+
+    <footer>HTML · CSS · Flexbox · Keyframe animations · No dependencies</footer>
+  </main>
+</body>
+</html>
